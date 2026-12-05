@@ -10,9 +10,11 @@ Cube::Cube(VECTOR position, float size, unsigned int color)
 
 void Cube::Move(float x, float y, float z)
 {
-	position.x += x;
-	position.y += y;
-	position.z += z;
+	//移動行列を作成
+	MATRIX moveMatrix = MGetTranslate(VGet(x, y, z));
+
+	//現在の座標に移動行列を適用
+	position = VTransform(position, moveMatrix);
 }
 
 void Cube::Draw()const
@@ -32,7 +34,7 @@ void Cube::Draw()const
 	DrawCube3D(
 		minPosition,
 		maxPosition,
-		color,color,
+		color,GetColor(0,0,0),
 		TRUE
 	);
 }
